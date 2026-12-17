@@ -148,7 +148,7 @@
   let filter = "all", tagFilter = "all", idx = -1;
 
   const visible = () => tracks.filter(t => (filter === "all" || t.cat === filter) && (tagFilter === "all" || tags(t).includes(tagFilter)));
-  const allTags = () => [...new Set(tracks.flatMap(tags))].sort();
+  const allTags = () => Object.entries(tracks.flatMap(tags).reduce((count, tag) => (count[tag] = (count[tag] || 0) + 1, count), {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10).map(([tag]) => tag);
   function renderTagChips() {
     document.getElementById("tagChips").innerHTML = ['all', ...allTags()].map(tag => `<button class="tag-chip${tagFilter === tag ? ' on' : ''}" data-tag="${tag}">${tag === 'all' ? 'All tags' : tag}</button>`).join('');
   }
