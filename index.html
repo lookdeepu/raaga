@@ -147,11 +147,15 @@
     { id:"6M6samPEMpM", cat:"fav", title:"Everybody (Backstreet’s Back)", sub:"Backstreet Boys · Official HD Video", emoji:"🎶", c:["#f472b6","#831843"] },
     { id:"6EfQ5_6Z70E", cat:"fav", title:"L. Subramaniam & Ambi – Jazz Fusion", sub:"Violin duet · Jazz-influenced performance", emoji:"🎻", c:["#a78bfa","#312e81"] },
     { id:"00T1ZKDaIAE", cat:"fav", title:"New YouTube Track", sub:"Added from YouTube", emoji:"🎵", c:["#38bdf8","#1e3a8a"] }
+
+    { id:"0tjVtYtZ384", cat:"fav", title:"Maine Payal Hai Chhankai", sub:"Falguni Pathak · Official Music Video", emoji:"🔔", c:["#f9a8d4","#831843"] },
+    { id:"Xna3I11v9Vs", cat:"fav", title:"Chudi", sub:"Falguni Pathak · Official Music Video", emoji:"💃", c:["#fbbf24","#7c2d12"] }
   ];
   const url = t => `https://www.youtube.com/watch?v=${t.id}`;
   const im = t => `<img src="${t.img || `https://img.youtube.com/vi/${t.id}/hqdefault.jpg`}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`;
   const bg = t => `linear-gradient(135deg, ${t.c[0]}, ${t.c[1]})`;
   const tagMap = {
+    "0tjVtYtZ384":["#hindi","#indipop","#romantic"], "Xna3I11v9Vs":["#hindi","#indipop","#dance"],
     "krGYd5tZe0A":["#telugu","#devotional","#classical"], "P-4OtWtwOig":["#telugu","#devotional","#classical"], "6XcSQL9lbjo":["#telugu","#devotional","#spiritual"],
     "jdYJf_ybyVo":["#instrumental","#classical","#fusion"], "KC3hJFvQv3A":["#instrumental","#guitar"], "TV5JBCBcCO0":["#instrumental","#performance"], "eXqPYte8tvc":["#instrumental","#performance"],
     "ce-7jbCNnkU":["#instrumental","#classical","#sitar"], "Mx0xCI1jaUM":["#instrumental","#cello"], "fhn3Z6erqMA":["#instrumental","#violin"], "L-9s4nTLSdA":["#instrumental","#guitar"],
