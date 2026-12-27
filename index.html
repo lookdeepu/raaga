@@ -62,6 +62,8 @@
   .bar .t span { font-size:12px; color:var(--muted); }
   .btn { width:42px; height:42px; border-radius:50%; border:0; background:#fff; color:#000; font-size:16px; cursor:pointer; }
   .btn.ghost { background:transparent; color:#fff; font-size:20px; }
+  .btn.shuffle { background:transparent; color:var(--muted); font-size:19px; border:1px solid #444; width:38px; height:38px; }
+  .btn.shuffle.active { color:var(--green); border-color:var(--green); }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -96,6 +98,7 @@
 <div class="bar">
   <div class="mini" id="bMini">🎵</div>
   <div class="t"><b id="bTitle">Pick a track</b><span id="bSub">Opens on YouTube</span></div>
+  <button class="btn shuffle" id="shuffle" aria-label="Shuffle playlist" title="Shuffle playlist">🔀</button>
   <button class="btn ghost" id="prev">⏮</button>
   <button class="btn" id="open">▶</button>
   <button class="btn ghost" id="next">⏭</button>
@@ -149,7 +152,8 @@
     { id:"00T1ZKDaIAE", cat:"fav", title:"New YouTube Track", sub:"Added from YouTube", emoji:"🎵", c:["#38bdf8","#1e3a8a"] },
 
     { id:"0tjVtYtZ384", cat:"fav", title:"Maine Payal Hai Chhankai", sub:"Falguni Pathak · Official Music Video", emoji:"🔔", c:["#f9a8d4","#831843"] },
-    { id:"Xna3I11v9Vs", cat:"fav", title:"Chudi", sub:"Falguni Pathak · Official Music Video", emoji:"💃", c:["#fbbf24","#7c2d12"] }
+    { id:"Xna3I11v9Vs", cat:"fav", title:"Chudi", sub:"Falguni Pathak · Official Music Video", emoji:"💃", c:["#fbbf24","#7c2d12"] },
+    { id:"ed4SIvGjqNI", cat:"fav", title:"New YouTube Track", sub:"Added from YouTube", emoji:"🎵", c:["#38bdf8","#1e3a8a"] }
   ];
   const url = t => `https://www.youtube.com/watch?v=${t.id}`;
   const im = t => `<img src="${t.img || `https://img.youtube.com/vi/${t.id}/hqdefault.jpg`}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`;
@@ -167,8 +171,28 @@
   };
   const tags = t => tagMap[t.id] || [];
   let filter = "all", tagFilter = "all", idx = -1;
-
-  const visible = () => tracks.filter(t => (filter === "all" || t.cat === filter) && (tagFilter === "all" || tags(t).includes(tagFilter)));
+  let playlistOrder = [...tracks];
+  let shuffleEnabled = true;
+  function shuffleArray(items) {
+    const shuffled = [...items];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
+  function shufflePlaylist() {
+    const current = idx >= 0 ? tracks[idx] : null;
+    playlistOrder = shuffleArray(playlistOrder);
+    if (current && playlistOrder.length > 1 && playlistOrder[0] === current) {
+      const swapAt = 1 + Math.floor(Math.random() * (playlistOrder.length - 1));
+      [playlistOrder[0], playlistOrder[swapAt]] = [playlistOrder[swapAt], playlistOrder[0]];
+    }
+    render();
+    document.getElementById("shuffle").classList.add("active");
+    document.getElementById("shuffle").setAttribute("aria-pressed", "true");
+  }
+  const visible = () => playlistOrder.filter(t => (filter === "all" || t.cat === filter) && (tagFilter === "all" || tags(t).includes(tagFilter)));
   const allTags = () => Object.entries(tracks.flatMap(tags).reduce((count, tag) => (count[tag] = (count[tag] || 0) + 1, count), {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10).map(([tag]) => tag);
   function renderTagChips() {
     document.getElementById("tagChips").innerHTML = ['all', ...allTags()].map(tag => `<button class="tag-chip${tagFilter === tag ? ' on' : ''}" data-tag="${tag}">${tag === 'all' ? 'All tags' : tag}</button>`).join('');
@@ -238,6 +262,7 @@
     renderTagChips(); render();
   });
   const step = d => { const v = visible(); const cur = v.indexOf(tracks[idx]); play(v[(cur + d + v.length) % v.length]); };
+  document.getElementById("shuffle").onclick = shufflePlaylist;
   document.getElementById("next").onclick = () => step(1);
   document.getElementById("prev").onclick = () => step(-1);
   document.getElementById("open").onclick = () => play(tracks[idx < 0 ? tracks.indexOf(visible()[0]) : idx]);
@@ -256,6 +281,8 @@
       box.appendChild(d);
     }
   })();
+  // Start every fresh page visit with a newly shuffled listening order.
+  playlistOrder = shuffleArray(tracks);
   renderTagChips();
   render();
 </script>
