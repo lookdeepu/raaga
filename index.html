@@ -241,6 +241,11 @@
     overflow-wrap:anywhere;
   }
   body[data-theme="retro"] .retro-song:hover {background:rgba(160,150,130,.2);text-decoration:underline}
+  /* Classic 90s web-style NEW burst, shown only on the latest addition. */
+  .new-burst{display:inline-grid;place-items:center;vertical-align:middle;margin-left:7px;width:39px;height:39px;clip-path:polygon(50% 0%,59% 18%,76% 7%,77% 27%,98% 29%,84% 46%,100% 60%,80% 68%,84% 91%,62% 84%,50% 100%,38% 84%,16% 91%,20% 68%,0 60%,16% 46%,2% 29%,23% 27%,24% 7%,41% 18%);background:radial-gradient(circle at 35% 28%,#fff36a 0 12%,#ffb000 38%,#ed351c 78%);color:#651000;font:900 9px/1 system-ui,sans-serif;letter-spacing:-.5px;text-shadow:0 1px rgba(255,255,255,.45);transform:rotate(-10deg);filter:drop-shadow(1px 2px 1px rgba(0,0,0,.35));}
+  .new-burst::after{content:"NEW"}
+  .row .new-burst{width:32px;height:32px;font-size:8px;margin-left:5px}
+  body[data-theme="retro"] .new-burst{width:34px;height:34px;font-size:8px;margin-left:5px}
   body[data-theme="retro"] .retro-song:focus-visible {outline:2px solid #555;outline-offset:2px}
   body[data-theme="retro"] .list {display:none!important}
   @media(max-width:520px) {
@@ -436,6 +441,8 @@
   };
   let playlistMode = "refreshed";
   const tags = t => tagMap[t.id] || [];
+  const newestTrackId = "Bvd0kNVlSmA";
+  const newBadge = t => t.id === newestTrackId ? '<span class="new-burst" aria-label="New song"></span>' : '';
   let filter = "all", tagFilter = "all", idx = -1;
   let playlistOrder = [...tracks];
   let shuffleEnabled = true;
@@ -495,7 +502,7 @@
     if (document.body.dataset.theme === "retro") {
       const split = Math.ceil(v.length / 2);
       const songLinks = items => items.map(t => `
-        <a class="retro-song" href="${url(t)}" target="_blank" rel="noopener noreferrer" data-i="${tracks.indexOf(t)}">${t.title}</a>`).join("");
+        <a class="retro-song" href="${url(t)}" target="_blank" rel="noopener noreferrer" data-i="${tracks.indexOf(t)}">${t.title}${newBadge(t)}</a>`).join("");
       document.getElementById("grid").innerHTML = `
         <section class="retro-cassette" aria-label="Raaga mixtape cassette">
           <div class="retro-reels" aria-hidden="true"><span class="retro-reel"></span><span class="retro-reel"></span></div>
@@ -509,7 +516,7 @@
       document.getElementById("grid").innerHTML = v.map(t => `
         <a class="card" href="${url(t)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;display:block" data-i="${tracks.indexOf(t)}">
           <div class="art" style="background:${bg(t)}">${t.emoji}${im(t)}</div>
-          <b>${t.title}</b><span>${t.sub}</span>
+          <b>${t.title}${newBadge(t)}</b><span>${t.sub}</span>
           <div class="tags">${tags(t).map(tag => `<span class="tag" data-tag="${tag}">${tag}</span>`).join('')}</div>
           <div class="play">▶</div>
         </a>`).join("");
@@ -517,7 +524,7 @@
         <a class="row" href="${url(t)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none" data-i="${tracks.indexOf(t)}">
           <div class="num">${n + 1}</div>
           <div class="mini" style="background:${bg(t)}">${t.emoji}${im(t)}</div>
-          <div class="t"><b>${t.title}</b><span>${t.sub}</span><div class="tags">${tags(t).map(tag => `<span class="tag" data-tag="${tag}">${tag}</span>`).join('')}</div></div>
+          <div class="t"><b>${t.title}${newBadge(t)}</b><span>${t.sub}</span><div class="tags">${tags(t).map(tag => `<span class="tag" data-tag="${tag}">${tag}</span>`).join('')}</div></div>
           <div class="go">YouTube ↗</div>
         </a>`).join("");
     }
