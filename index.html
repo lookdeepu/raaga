@@ -581,7 +581,10 @@
   document.getElementById("open").onclick = () => play(tracks[idx < 0 ? tracks.indexOf(visible()[0]) : idx]);
 
   (function(){
+    // The retro cassette header intentionally has no #stars container.
+    // Keep the optional sparkle effect from aborting playlist initialization.
     const box = document.getElementById("stars");
+    if (!box) return;
     for (let i = 0; i < 34; i++) {
       const d = document.createElement("i");
       const big = i % 6 === 0;
