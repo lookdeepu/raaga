@@ -204,56 +204,52 @@
   body[data-theme="neo"] .art{box-shadow:4px 4px 10px rgba(52,54,56,.16)}
   body[data-theme="apple"] button:focus-visible,a:focus-visible,input:focus-visible,body[data-theme="neo"] button:focus-visible,body[data-theme="neo"] a:focus-visible{outline-color:var(--green)}
 
-  /* Retro theme: each track becomes a simple handwritten cassette label. */
+  /* Retro-only presentation: one cassette with the playlist handwritten on its label. */
   body[data-theme="retro"] {
-    --bg:#171716; --card:#e5dfd2; --hover:#eee8dc; --green:#b9b2a4;
+    --bg:#1d1d1c; --card:#e8e1d4; --hover:#eee8dc; --green:#b9b2a4;
     --text:#f0eee8; --muted:#aaa69d;
-    background:radial-gradient(ellipse at 50% -180px,rgba(105,91,65,.22),transparent 68%),#171716;
-    color:var(--text);
+    background:#1d1d1c;color:var(--text);
   }
-  body[data-theme="retro"] .theme-option[aria-pressed="true"] {
-    background:#e5dfd2;color:#33332f;border-color:#b9b2a4;
-  }
-  body[data-theme="retro"] .grid {
-    max-width:900px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;
-  }
-  body[data-theme="retro"] .card {
-    position:relative;isolation:isolate;display:flex!important;align-items:flex-end;justify-content:center;
-    min-height:142px;padding:18px 22px 22px;border:2px solid #77766d;border-radius:17px;
-    background:
-      radial-gradient(circle at 27% 38%,transparent 0 10px,#77766d 10.5px 12px,transparent 12.5px),
-      radial-gradient(circle at 73% 38%,transparent 0 10px,#77766d 10.5px 12px,transparent 12.5px),
-      linear-gradient(145deg,#eee9de,#d8d1c3);
-    color:#383932!important;box-shadow:0 7px 16px rgba(0,0,0,.2);transform:none;
-  }
-  body[data-theme="retro"] .card::before {
-    content:"";position:absolute;inset:9px;border:1.5px solid #858378;border-radius:9px;pointer-events:none;
-  }
-  body[data-theme="retro"] .card::after {
-    content:"";position:absolute;left:22%;right:22%;top:58%;height:1px;background:#aaa597;opacity:.9;
-  }
-  body[data-theme="retro"] .card:hover {
-    background:
-      radial-gradient(circle at 27% 38%,transparent 0 10px,#77766d 10.5px 12px,transparent 12.5px),
-      radial-gradient(circle at 73% 38%,transparent 0 10px,#77766d 10.5px 12px,transparent 12.5px),
-      linear-gradient(145deg,#f1ece2,#ded7c9);
-    border-color:#5e5d55;transform:translateY(-2px);
-  }
-  body[data-theme="retro"] .card .art,
-  body[data-theme="retro"] .card > span,
-  body[data-theme="retro"] .card .tags,
-  body[data-theme="retro"] .card .play,
-  body[data-theme="retro"] .list {display:none!important}
-  body[data-theme="retro"] .card b {
-    position:relative;z-index:1;display:block;width:100%;margin:0;text-align:center;
-    color:#383932;font:700 clamp(17px,2.3vw,21px) 'Kalam',cursive;
-    white-space:normal;overflow-wrap:anywhere;line-height:1.25;
-  }
-  body[data-theme="retro"] .track-heading {color:var(--text)}
-  body[data-theme="retro"] .search {background:rgba(30,30,29,.9)}
+  body[data-theme="retro"] .theme-option[aria-pressed="true"] {background:#e8e1d4;color:#33332f;border-color:#b9b2a4}
+  body[data-theme="retro"] .search {background:#292927}
   body[data-theme="retro"] .chip {background:#292927}
   body[data-theme="retro"] .chip.on {background:#d9d2c5;color:#33332f}
   body[data-theme="retro"] .bar {background:rgba(28,28,27,.96)}
+  body[data-theme="retro"] .track-heading {color:var(--text)}
+  body[data-theme="retro"] #grid {display:block;max-width:850px;padding:0 16px}
+  body[data-theme="retro"] .retro-cassette {
+    max-width:780px;margin:8px auto 24px;padding:clamp(13px,3vw,24px);
+    border:3px solid #77766f;border-radius:22px;
+    background:linear-gradient(145deg,#393936,#222221 52%,#343431);
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.13),inset 0 -5px 12px rgba(0,0,0,.4),0 16px 30px rgba(0,0,0,.28);
+  }
+  body[data-theme="retro"] .retro-reels {display:flex;justify-content:space-between;align-items:center;padding:7px 9% 13px}
+  body[data-theme="retro"] .retro-reel {
+    width:clamp(43px,8vw,68px);aspect-ratio:1;border:3px solid #aaa69a;border-radius:50%;
+    background:radial-gradient(circle,#292927 0 16%,#aaa69a 17% 22%,#343431 23% 58%,#aaa69a 59% 63%,#292927 64%);
+    box-shadow:inset 0 2px 7px #111;
+  }
+  body[data-theme="retro"] .retro-label {
+    padding:clamp(12px,2.5vw,22px);border:1px solid #aaa494;border-radius:5px;
+    background:repeating-linear-gradient(to bottom,#eee9dd 0,#eee9dd 30px,#d2cbbb 31px,#eee9dd 32px);
+    color:#383932;box-shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+  body[data-theme="retro"] .retro-song-columns {display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,3vw,25px)}
+  body[data-theme="retro"] .retro-song {
+    display:block;min-height:30px;padding:3px 2px;border-bottom:1px dotted rgba(80,76,65,.28);
+    color:#383932!important;text-decoration:none;font:400 clamp(13px,2vw,18px)/1.35 'Kalam',cursive;
+    overflow-wrap:anywhere;
+  }
+  body[data-theme="retro"] .retro-song:hover {background:rgba(160,150,130,.2);text-decoration:underline}
+  body[data-theme="retro"] .retro-song:focus-visible {outline:2px solid #555;outline-offset:2px}
+  body[data-theme="retro"] .list {display:none!important}
+  @media(max-width:520px) {
+    body[data-theme="retro"] #grid {padding:0 9px}
+    body[data-theme="retro"] .retro-cassette {padding:11px;border-radius:17px}
+    body[data-theme="retro"] .retro-label {padding:10px 8px}
+    body[data-theme="retro"] .retro-song-columns {gap:7px}
+    body[data-theme="retro"] .retro-song {font-size:12px;min-height:27px}
+  }
 
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
@@ -493,20 +489,35 @@
 
   function render() {
     const v = visible();
-    document.getElementById("grid").innerHTML = v.map(t => `
-      <a class="card" href="${url(t)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;display:block" data-i="${tracks.indexOf(t)}">
-        <div class="art" style="background:${bg(t)}">${t.emoji}${im(t)}</div>
-        <b>${t.title}</b><span>${t.sub}</span>
-        <div class="tags">${tags(t).map(tag => `<span class="tag" data-tag="${tag}">${tag}</span>`).join('')}</div>
-        <div class="play">▶</div>
-      </a>`).join("");
-    document.getElementById("list").innerHTML = v.map((t, n) => `
-      <a class="row" href="${url(t)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none" data-i="${tracks.indexOf(t)}">
-        <div class="num">${n + 1}</div>
-        <div class="mini" style="background:${bg(t)}">${t.emoji}${im(t)}</div>
-        <div class="t"><b>${t.title}</b><span>${t.sub}</span><div class="tags">${tags(t).map(tag => `<span class="tag" data-tag="${tag}">${tag}</span>`).join('')}</div></div>
-        <div class="go">YouTube ↗</div>
-      </a>`).join("");
+    if (document.body.dataset.theme === "retro") {
+      const split = Math.ceil(v.length / 2);
+      const songLinks = items => items.map(t => `
+        <a class="retro-song" href="${url(t)}" target="_blank" rel="noopener noreferrer" data-i="${tracks.indexOf(t)}">${t.title}</a>`).join("");
+      document.getElementById("grid").innerHTML = `
+        <section class="retro-cassette" aria-label="Raaga mixtape cassette">
+          <div class="retro-reels" aria-hidden="true"><span class="retro-reel"></span><span class="retro-reel"></span></div>
+          <div class="retro-label"><div class="retro-song-columns">
+            <div>${songLinks(v.slice(0, split))}</div>
+            <div>${songLinks(v.slice(split))}</div>
+          </div></div>
+        </section>`;
+      document.getElementById("list").innerHTML = "";
+    } else {
+      document.getElementById("grid").innerHTML = v.map(t => `
+        <a class="card" href="${url(t)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;display:block" data-i="${tracks.indexOf(t)}">
+          <div class="art" style="background:${bg(t)}">${t.emoji}${im(t)}</div>
+          <b>${t.title}</b><span>${t.sub}</span>
+          <div class="tags">${tags(t).map(tag => `<span class="tag" data-tag="${tag}">${tag}</span>`).join('')}</div>
+          <div class="play">▶</div>
+        </a>`).join("");
+      document.getElementById("list").innerHTML = v.map((t, n) => `
+        <a class="row" href="${url(t)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none" data-i="${tracks.indexOf(t)}">
+          <div class="num">${n + 1}</div>
+          <div class="mini" style="background:${bg(t)}">${t.emoji}${im(t)}</div>
+          <div class="t"><b>${t.title}</b><span>${t.sub}</span><div class="tags">${tags(t).map(tag => `<span class="tag" data-tag="${tag}">${tag}</span>`).join('')}</div></div>
+          <div class="go">YouTube ↗</div>
+        </a>`).join("");
+    }
     document.querySelectorAll("[data-i]").forEach(el =>
       el.addEventListener("click", () => setNow(tracks[+el.dataset.i])));
   }
