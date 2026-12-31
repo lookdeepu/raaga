@@ -204,117 +204,19 @@
   body[data-theme="neo"] .art{box-shadow:4px 4px 10px rgba(52,54,56,.16)}
   body[data-theme="apple"] button:focus-visible,a:focus-visible,input:focus-visible,body[data-theme="neo"] button:focus-visible,body[data-theme="neo"] a:focus-visible{outline-color:var(--green)}
 
-
-  /* Raaga — handwritten mixtape edition */
-  :root { --paper:#e8e2d5; --ink:#373936; --pencil:#77776e; --line:#c9c1b2; }
-  html,body { min-height:100%; }
-  body {
-    background:#e8e2d5 !important; color:var(--ink) !important;
-    font-family:'Patrick Hand','Kalam',cursive !important;
-    padding:0 0 40px !important; letter-spacing:0 !important;
-  }
-  .retro-header { min-height:0; max-width:620px; margin:0 auto; padding:30px 20px 8px; text-align:center; overflow:visible; }
-  .retro-header small { color:#77776e; font:12px 'Kalam',cursive; letter-spacing:.16em; text-transform:uppercase; }
-  .retro-header h1 { margin:2px 0 0; color:#373936; font:700 clamp(38px,9vw,54px) 'Kalam',cursive; letter-spacing:-.06em; }
-  .hand-note { margin:0; color:#77776e; font:16px 'Kalam',cursive; transform:rotate(-1deg); }
-  /* Keep the original Raaga browsing and playback layout visible. */
-  .stars { display:block; }
-  .search,.chips,.tag-chips,.grid,.bar { display:flex; }
-  .grid { display:grid; }
-  .hidden-section { display:block; }
-  .cassette-wrap { position:relative; max-width:510px; width:100%; margin:20px auto 10px; transform:rotate(-1deg); }
-  .cassette { display:block; width:100%; height:auto; overflow:visible; color:#55564f; filter:drop-shadow(3px 5px 1px rgba(45,42,35,.12)); }
-  .tape-shell { fill:#d4cdbf; }
-  .tape-label { fill:#494a43; stroke:none; font:700 21px 'Kalam',cursive; letter-spacing:2px; }
-  .tape-small { fill:#68695f; stroke:none; font:14px 'Patrick Hand',cursive; letter-spacing:1.4px; }
-  /* The cassette reels turn after a track is selected. */
-  .cassette g path:nth-of-type(8),
-  .cassette g path:nth-of-type(9) {
-    transform-box:fill-box;
-    transform-origin:center;
-  }
-  body[data-playing="true"] .cassette g path:nth-of-type(8) {
-    animation:reel-spin 1.8s linear infinite;
-  }
-  body[data-playing="true"] .cassette g path:nth-of-type(9) {
-    animation:reel-spin 1.8s linear infinite;
-  }
-  @keyframes reel-spin { to { transform:rotate(360deg); } }
-  @media (prefers-reduced-motion:reduce) {
-    body[data-playing="true"] .cassette g path:nth-of-type(8),
-    body[data-playing="true"] .cassette g path:nth-of-type(9) { animation:none; }
-  }
-  .doodle { position:absolute; color:#66675e; font:26px 'Kalam',cursive; }
-  .doodle-one { top:4%; right:8%; transform:rotate(13deg); }
-  .doodle-two { bottom:9%; left:7%; transform:rotate(-12deg); }
-  .track-heading { max-width:520px; margin:28px auto 8px; padding:0 18px; color:#55564f; font:700 22px 'Kalam',cursive; }
-  .track-heading span { float:right; padding-top:7px; font:13px 'Patrick Hand',cursive; color:#88877e; }
-  .list { max-width:520px; margin:0 auto; padding:0 18px 32px; }
-  .row { display:flex; gap:8px; align-items:center; padding:8px 4px 7px; border-bottom:1px dashed var(--line); border-radius:0; color:#393a35 !important; }
-  .row:hover { background:rgba(95,91,80,.06); }
-  .row .num,.row .mini,.row .go,.row .t span,.row .tags { display:none !important; }
-  .row .t { min-width:0; flex:1; }
-  .row .t b { color:#393a35; font:18px 'Kalam','Patrick Hand',cursive; white-space:normal; overflow:visible; text-overflow:clip; }
-  .row::after { content:'↗'; color:#89877d; font:16px 'Patrick Hand',cursive; }
-  button:focus-visible,a:focus-visible,input:focus-visible { outline:2px dashed #77776e !important; outline-offset:3px; }
-  @media (min-width:700px) { .retro-header { padding-top:42px; } .cassette-wrap { margin-top:24px; } }
-  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
-
-
-  /* Restore the original Raaga layout around the retro cassette header. */
-  body { background:linear-gradient(#3a2a12 0,var(--bg) 320px) no-repeat,var(--bg) !important; color:var(--text) !important; font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Telugu",sans-serif !important; padding-bottom:112px !important; }
-  .retro-header { text-align:left; max-width:800px; min-height:0; padding:24px 20px 8px; }
-  .retro-header small { color:var(--muted); font:12px system-ui,sans-serif; letter-spacing:.1em; }
-  .retro-header h1 { color:var(--text); font:700 clamp(28px,6vw,34px) 'Kalam',cursive; letter-spacing:0; }
-  .hand-note { color:var(--muted); font:14px system-ui,sans-serif; text-align:left; transform:none; }
-  .cassette-wrap { max-width:420px; margin:14px auto 8px; }
-  .cassette { color:#77776e; }
-  .tape-shell { fill:#d4cdbf; }
-  .search { display:flex; }
-  .chips { display:flex; }
-  .tag-chips { display:flex; }
-  .grid { display:grid; }
-  .list { max-width:800px; padding:0 12px; }
-  .row { border:0; border-radius:12px; padding:9px 8px; color:var(--text) !important; }
-  .row:hover { background:var(--hover); }
-  .row .num,.row .mini,.row .go,.row .t span,.row .tags { display:initial !important; }
-  .row .mini { display:grid !important; }
-  .row .t b { color:var(--text); font:600 13px system-ui,sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .row .t span { color:var(--muted); font:11px system-ui,sans-serif; }
-  .row::after { content:none; }
-  .track-heading { max-width:760px; margin:22px auto 12px; padding:0 16px; color:var(--text); font:700 18px system-ui,sans-serif; }
-  .bar { display:flex; }
-
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 </head>
 <body>
-<header class="retro-header">
-  <small>the personal mixtape</small>
-  <h1 aria-label="RAAGA">raaga</h1>
-  <p class="hand-note">a little music, a lot of memories.</p>
-  <div class="cassette-wrap" aria-label="Hand-drawn cassette tape illustration">
-    <svg class="cassette" viewBox="0 0 560 330" role="img" aria-label="Minimal hand-drawn cassette">
-      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <path class="tape-shell" d="M38 42 Q42 25 63 25 L497 25 Q520 27 522 48 L530 270 Q529 294 506 298 L54 302 Q29 299 30 276 Z" stroke-width="4"/>
-        <path d="M62 53 Q280 42 498 54 L502 225 Q280 218 58 228 Z" stroke-width="2.5"/>
-        <path d="M75 241 Q280 233 486 242 L478 277 Q280 285 83 277 Z" stroke-width="2"/>
-        <circle cx="175" cy="145" r="49" stroke-width="3"/>
-        <circle cx="385" cy="145" r="49" stroke-width="3"/>
-        <circle cx="175" cy="145" r="12" stroke-width="3"/>
-        <circle cx="385" cy="145" r="12" stroke-width="3"/>
-        <path d="M187 111 l-12 22 22 12 -22 12 12 22 M373 111 l12 22 -22 12 22 12 -12 22" stroke-width="2.5"/>
-        <path d="M218 188 L342 188 L365 225 L195 225 Z" stroke-width="2.5"/>
-        <path d="M88 68 q16 -9 28 0 M444 68 q16 -9 28 0" stroke-width="2"/>
-        <path d="M105 255 l16 0 m318 0 l16 0" stroke-width="3"/>
-        <path d="M52 15 q10 -12 20 0 M490 312 q10 10 20 0" stroke-width="2"/>
-      </g>
-      <text x="280" y="82" text-anchor="middle" class="tape-label">SIDE A · RAAGA</text>
-      <text x="280" y="209" text-anchor="middle" class="tape-small">PLAY WHAT FEELS LIKE YOU</text>
-      <text x="280" y="264" text-anchor="middle" class="tape-small">90 MIN · MIXED WITH LOVE</text>
-    </svg>
-    <span class="doodle doodle-one">✳</span><span class="doodle doodle-two">♫</span>
-  </div>
+<header>
+  <div class="stars" id="stars"></div>
+  <small>Song of the Soul</small>
+  <h1 aria-label="RAAGA">ᏒᏗᏗᎶᏗ 🙏</h1>
+  <nav class="theme-switcher" aria-label="Choose appearance">
+    <button class="theme-option" type="button" data-theme-choice="spotify" aria-pressed="true">Spotify</button>
+    <button class="theme-option" type="button" data-theme-choice="apple" aria-pressed="false">Apple Music</button>
+    <button class="theme-option" type="button" data-theme-choice="neo" aria-pressed="false">Neomorphic</button>
+    <button class="theme-option" type="button" data-theme-choice="original" aria-pressed="false" title="Restore the playlist as it was before the latest refresh">Original playlist</button>
+  </nav>
 </header>
 
 <form class="search" id="searchForm" role="search">
@@ -335,7 +237,7 @@
 <h2>Made for you</h2>
 <div class="grid" id="grid"></div>
 
-<h2 class="track-heading">the track list <span>tap a song to play ↗</span></h2>
+<h2>All tracks</h2>
 <div class="list" id="list"></div>
 
 <div class="bar">
@@ -530,7 +432,6 @@
   }
   function play(t) { setNow(t); go(t); }
   function setNow(t) {
-    document.body.dataset.playing = "true";
     idx = tracks.indexOf(t);
     document.getElementById("bTitle").textContent = t.title;
     document.getElementById("bSub").textContent = t.sub;
@@ -581,10 +482,7 @@
   document.getElementById("open").onclick = () => play(tracks[idx < 0 ? tracks.indexOf(visible()[0]) : idx]);
 
   (function(){
-    // The retro cassette header intentionally has no #stars container.
-    // Keep the optional sparkle effect from aborting playlist initialization.
     const box = document.getElementById("stars");
-    if (!box) return;
     for (let i = 0; i < 34; i++) {
       const d = document.createElement("i");
       const big = i % 6 === 0;
