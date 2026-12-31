@@ -223,6 +223,23 @@
   .tape-shell { fill:#d4cdbf; }
   .tape-label { fill:#494a43; stroke:none; font:700 21px 'Kalam',cursive; letter-spacing:2px; }
   .tape-small { fill:#68695f; stroke:none; font:14px 'Patrick Hand',cursive; letter-spacing:1.4px; }
+  /* The cassette reels turn after a track is selected. */
+  .cassette g path:nth-of-type(8),
+  .cassette g path:nth-of-type(9) {
+    transform-box:fill-box;
+    transform-origin:center;
+  }
+  body[data-playing="true"] .cassette g path:nth-of-type(8) {
+    animation:reel-spin 1.8s linear infinite;
+  }
+  body[data-playing="true"] .cassette g path:nth-of-type(9) {
+    animation:reel-spin 1.8s linear infinite;
+  }
+  @keyframes reel-spin { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion:reduce) {
+    body[data-playing="true"] .cassette g path:nth-of-type(8),
+    body[data-playing="true"] .cassette g path:nth-of-type(9) { animation:none; }
+  }
   .doodle { position:absolute; color:#66675e; font:26px 'Kalam',cursive; }
   .doodle-one { top:4%; right:8%; transform:rotate(13deg); }
   .doodle-two { bottom:9%; left:7%; transform:rotate(-12deg); }
@@ -484,6 +501,7 @@
   }
   function play(t) { setNow(t); go(t); }
   function setNow(t) {
+    document.body.dataset.playing = "true";
     idx = tracks.indexOf(t);
     document.getElementById("bTitle").textContent = t.title;
     document.getElementById("bSub").textContent = t.sub;
