@@ -204,7 +204,59 @@
   body[data-theme="neo"] .art{box-shadow:4px 4px 10px rgba(52,54,56,.16)}
   body[data-theme="apple"] button:focus-visible,a:focus-visible,input:focus-visible,body[data-theme="neo"] button:focus-visible,body[data-theme="neo"] a:focus-visible{outline-color:var(--green)}
 
+  /* Retro theme: each track becomes a simple handwritten cassette label. */
+  body[data-theme="retro"] {
+    --bg:#171716; --card:#e5dfd2; --hover:#eee8dc; --green:#b9b2a4;
+    --text:#f0eee8; --muted:#aaa69d;
+    background:radial-gradient(ellipse at 50% -180px,rgba(105,91,65,.22),transparent 68%),#171716;
+    color:var(--text);
+  }
+  body[data-theme="retro"] .theme-option[aria-pressed="true"] {
+    background:#e5dfd2;color:#33332f;border-color:#b9b2a4;
+  }
+  body[data-theme="retro"] .grid {
+    max-width:900px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;
+  }
+  body[data-theme="retro"] .card {
+    position:relative;isolation:isolate;display:flex!important;align-items:flex-end;justify-content:center;
+    min-height:142px;padding:18px 22px 22px;border:2px solid #77766d;border-radius:17px;
+    background:
+      radial-gradient(circle at 27% 38%,transparent 0 10px,#77766d 10.5px 12px,transparent 12.5px),
+      radial-gradient(circle at 73% 38%,transparent 0 10px,#77766d 10.5px 12px,transparent 12.5px),
+      linear-gradient(145deg,#eee9de,#d8d1c3);
+    color:#383932!important;box-shadow:0 7px 16px rgba(0,0,0,.2);transform:none;
+  }
+  body[data-theme="retro"] .card::before {
+    content:"";position:absolute;inset:9px;border:1.5px solid #858378;border-radius:9px;pointer-events:none;
+  }
+  body[data-theme="retro"] .card::after {
+    content:"";position:absolute;left:22%;right:22%;top:58%;height:1px;background:#aaa597;opacity:.9;
+  }
+  body[data-theme="retro"] .card:hover {
+    background:
+      radial-gradient(circle at 27% 38%,transparent 0 10px,#77766d 10.5px 12px,transparent 12.5px),
+      radial-gradient(circle at 73% 38%,transparent 0 10px,#77766d 10.5px 12px,transparent 12.5px),
+      linear-gradient(145deg,#f1ece2,#ded7c9);
+    border-color:#5e5d55;transform:translateY(-2px);
+  }
+  body[data-theme="retro"] .card .art,
+  body[data-theme="retro"] .card > span,
+  body[data-theme="retro"] .card .tags,
+  body[data-theme="retro"] .card .play,
+  body[data-theme="retro"] .list {display:none!important}
+  body[data-theme="retro"] .card b {
+    position:relative;z-index:1;display:block;width:100%;margin:0;text-align:center;
+    color:#383932;font:700 clamp(17px,2.3vw,21px) 'Kalam',cursive;
+    white-space:normal;overflow-wrap:anywhere;line-height:1.25;
+  }
+  body[data-theme="retro"] .track-heading {color:var(--text)}
+  body[data-theme="retro"] .search {background:rgba(30,30,29,.9)}
+  body[data-theme="retro"] .chip {background:#292927}
+  body[data-theme="retro"] .chip.on {background:#d9d2c5;color:#33332f}
+  body[data-theme="retro"] .bar {background:rgba(28,28,27,.96)}
+
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <header>
@@ -215,6 +267,7 @@
     <button class="theme-option" type="button" data-theme-choice="spotify" aria-pressed="true">Spotify</button>
     <button class="theme-option" type="button" data-theme-choice="apple" aria-pressed="false">Apple Music</button>
     <button class="theme-option" type="button" data-theme-choice="neo" aria-pressed="false">Neomorphic</button>
+    <button class="theme-option" type="button" data-theme-choice="retro" aria-pressed="false">Retro</button>
     <button class="theme-option" type="button" data-theme-choice="original" aria-pressed="false" title="Restore the playlist as it was before the latest refresh">Original playlist</button>
   </nav>
 </header>
@@ -498,7 +551,7 @@
   // Theme preference persists on this device.
   const themeButtons = document.querySelectorAll("[data-theme-choice]");
   function applyTheme(theme) {
-    const selected = ["spotify", "apple", "neo", "original"].includes(theme) ? theme : "spotify";
+    const selected = ["spotify", "apple", "neo", "retro", "original"].includes(theme) ? theme : "spotify";
     playlistMode = selected === "original" ? "original" : "refreshed";
     tracks = playlistMode === "original" ? originalTracks : refreshedTracks;
     tagMap = playlistMode === "original" ? originalTagMap : refreshedTagMap;
