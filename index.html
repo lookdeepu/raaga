@@ -319,8 +319,6 @@
     { id:"ihbsu0MfFNg", cat:"pat", title:"Gelupuleni Samaram", sub:"Pathos · Your pick", emoji:"🥀", c:["#94a3b8","#312e81"] },
     { id:"4y33h81phKU", cat:"fav", title:"Interstellar - Main Theme", sub:"Hans Zimmer · Piano Version + Sheet Music", emoji:"🎹", c:["#60a5fa","#312e81"] },
         { id:"09R8_2nJtjg", cat:"fav", title:"Sugar", sub:"Maroon 5 · Official Music Video", emoji:"🍬", c:["#fbbf24","#be123c"] },
-    { id:"4Sz9v6080_g", cat:"fav", title:"Freedom", sub:"Anthony Hamilton & Elayna Boynton · Official Lyrics Video", emoji:"🕊️", c:["#f59e0b","#451a03"] },
-    { id:"cAnOt74e9_Q", cat:"fav", title:"Who Did That To You?", sub:"John Legend · Django Unchained", emoji:"🎬", c:["#ef4444","#450a0a"] },
     { id:"wLziADHx7y4", cat:"fav", title:"Singaaraala Seethaakoka", sub:"Parasakthi (Telugu) · L. V. Revanth, Dhee, Sean Roldan", emoji:"🎶", c:["#fb7185","#7c2d12"] },
     { id:"1a5nyrMtRsk", cat:"fav", title:"Dhurandhar - Title Track (Jogi)", sub:"Dhurandhar · Hanumankind, Jasmine Sandlas, Shashwat Sachdev", emoji:"🔥", c:["#ef4444","#450a0a"] },
     { id:"K-chUuLR6MI", cat:"fav", title:"Ayyo Ayyo", sub:"Oopiri · Ranjith, Suchithra · Gopi Sundar", emoji:"🌸", c:["#f472b6","#164e63"] },
@@ -331,7 +329,6 @@
         { id:"S0WPSYFm7iE", cat:"fav", title:"Mere Samne Wali Khidki Mein", sub:"Padosan · Kishore Kumar · R. D. Burman", emoji:"🎶", c:["#f9a8d4","#831843"] },
     { id:"6FAtql3ZUF0", cat:"fav", title:"Sundari", sub:"Dalapathi · S. P. Balasubrahmanyam, Chitra · Ilaiyaraaja", emoji:"🎶", c:["#a3e635","#14532d"] },
         { id:"DzjiDKM1A_U", cat:"fav", title:"Aur Ahista Kijiye Baatein", sub:"Pankaj Udhas · Stolen Moments · Sameera Reddy", emoji:"🌹", c:["#c084fc","#581c87"] },
-        { id:"vx2u5uUu3DE", cat:"fav", title:"It’s My Life", sub:"Bon Jovi · Official Music Video", emoji:"🔥", c:["#f97316","#7c2d12"] },
         { id:"IobNcpiwpSc", cat:"fav", title:"When You Say Nothing At All", sub:"Ronan Keating · Notting Hill soundtrack", emoji:"🎬", c:["#f9a8d4","#831843"] },
 
     { id:"5l2PW3ukJIo", cat:"fav", title:"Vinara Vinara", sub:"SingGeetham · Sinduri Vishal · Devi Sri Prasad", emoji:"🌿", c:["#34d399","#064e3b"] },
@@ -357,7 +354,10 @@
     { id:"VOeodOgJ604", cat:"fav", title:"O Seliya", sub:"Ganesh Krovvidi · Ricky B, Feroz Israel", emoji:"💫", c:["#60a5fa","#1e3a8a"] },
     { id:"OfHm2rWH6WI", cat:"fav", title:"Orori Yogi", sub:"Yogi · Karthik, Bangalore Sunitha · Ramana Gogula", emoji:"💫", c:["#fb923c","#7c2d12"] },
     { id:"or2BSSPMdmo", cat:"fav", title:"Gandhari", sub:"Pawan CH · Ananya Bhat · Telugu independent single", emoji:"💫", c:["#a78bfa","#581c87"] },
-    { id:"22IEnKGVuUY", cat:"fav", title:"Daavudi", sub:"Devara · Anirudh Ravichander · Nakash Aziz, Akasa", emoji:"💫", c:["#f472b6","#831843"] }
+    { id:"22IEnKGVuUY", cat:"fav", title:"Daavudi", sub:"Devara · Anirudh Ravichander · Nakash Aziz, Akasa", emoji:"💫", c:["#f472b6","#831843"] },
+    { id:"GX9x62kFsVU", cat:"fav", title:"Gehra Hua", sub:"Dhurandhar · Arijit Singh, Armaan Khan · Shashwat Sachdev", emoji:"💫", c:["#c084fc","#581c87"] },
+    { id:"bP8ATWCvqzw", cat:"fav", title:"Arz Kiya Hai", sub:"Coke Studio Bharat · Anuv Jain, Lost Stories", emoji:"💫", c:["#f9a8d4","#831843"] },
+    { id:"uQAv2IwrdXo", cat:"fav", title:"Mallika Gandha", sub:"Telusu Kada · Sid Sriram · Thaman S", emoji:"💫", c:["#f472b6","#831843"] }
   ];
   const url = t => `https://www.youtube.com/watch?v=${t.id}`;
   const im = t => `<img src="${t.img || `https://img.youtube.com/vi/${t.id}/hqdefault.jpg`}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`;
@@ -385,6 +385,9 @@
     "OfHm2rWH6WI":["#telugu","#film","#romantic","#new"],
     "or2BSSPMdmo":["#telugu","#pop","#folk","#new"],
     "22IEnKGVuUY":["#telugu","#film","#dance","#new"]
+    ,"GX9x62kFsVU":["#hindi","#film","#romantic","#pathos","#new"]
+    ,"bP8ATWCvqzw":["#hindi","#indie","#romantic","#fusion","#new"]
+    ,"uQAv2IwrdXo":["#telugu","#film","#romantic","#classical","#new"]
   };
   const refreshedTracks = tracks;
   const refreshedTagMap = tagMap;
